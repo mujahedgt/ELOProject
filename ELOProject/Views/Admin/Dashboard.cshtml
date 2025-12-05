@@ -1,0 +1,271 @@
+﻿@model dynamic
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<!-- Dashboard Header -->
+<div class="dashboard-header">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h1>🎯 Admin Dashboard</h1>
+            <p class="text-muted">Welcome back, @User.FindFirst("FullName")?.Value!</p>
+        </div>
+        <div class="col-md-6 text-end">
+            <span class="badge bg-success">Active</span>
+            <a asp-action="Logout" class="btn btn-outline-danger ms-2">
+                Logout
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="stat-card stat-primary">
+            <div class="stat-icon">🏫</div>
+            <div class="stat-content">
+                <h3>@Model.TotalSchools</h3>
+                <p>Total Schools</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card stat-success">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <h3>@Model.TotalTeams</h3>
+                <p>Registered Teams</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card stat-warning">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-content">
+                <h3>@Model.PendingApprovals</h3>
+                <p>Pending Approvals</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card stat-info">
+            <div class="stat-icon">🎓</div>
+            <div class="stat-content">
+                <h3>@Model.TotalStudents</h3>
+                <p>Total Students</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card-custom">
+            <h4 class="mb-3">⚡ Quick Actions</h4>
+            <div class="quick-actions">
+                <a asp-action="ManageTeams" class="action-btn action-primary">
+                    <span class="action-icon">📋</span>
+                    <span>Manage Teams</span>
+                </a>
+                <a asp-action="ManageTeams" asp-route-approved="false" class="action-btn action-warning">
+                    <span class="action-icon">⏳</span>
+                    <span>Pending Approvals</span>
+                </a>
+                <a asp-action="ManageTeams" asp-route-approved="true" class="action-btn action-success">
+                    <span class="action-icon">✓</span>
+                    <span>Approved Teams</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Registrations -->
+<div class="row">
+    <div class="col-12">
+        <div class="card-custom">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4>📅 Recent Registrations</h4>
+                <a asp-action="ManageTeams" class="btn btn-sm btn-outline-primary">View All →</a>
+            </div>
+
+            @if (Model.RecentRegistrations != null && Model.RecentRegistrations.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Team Name</th>
+                                <th>School</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var team in Model.RecentRegistrations)
+                            {
+                                <tr>
+                                    <td><strong>@team.TeamName</strong></td>
+                                    <td>@team.School.SchoolName</td>
+                                    <td>@team.RegistrationDate.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        @if (team.School.IsApproved)
+                                        {
+                                            <span class="badge bg-success">Approved</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">Pending</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a asp-action="TeamDetails" asp-route-id="@team.TeamId" class="btn btn-sm btn-outline-primary">
+                                            View Details
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5 text-muted">
+                    <p>No recent registrations</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+        .dashboard-header h1 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        transition: all 0.3s ease;
+        border-left: 4px solid;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+    .stat-primary {
+        border-left-color: #667eea;
+    }
+
+    .stat-success {
+        border-left-color: #10b981;
+    }
+
+    .stat-warning {
+        border-left-color: #f59e0b;
+    }
+
+    .stat-info {
+        border-left-color: #06b6d4;
+    }
+
+    .stat-icon {
+        font-size: 3rem;
+    }
+
+    .stat-content h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+        color: #1e293b;
+    }
+
+    .stat-content p {
+        margin: 0;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .quick-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        flex: 1;
+        min-width: 200px;
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.3s ease;
+        color: white;
+        font-weight: 600;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            color: white;
+        }
+
+    .action-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .action-warning {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .action-success {
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .action-icon {
+        font-size: 2rem;
+    }
+
+    .table {
+        margin: 0;
+    }
+
+        .table thead th {
+            border-bottom: 2px solid #e2e8f0;
+            color: #475569;
+            font-weight: 600;
+            padding: 1rem;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8fafc;
+    }
+</style>

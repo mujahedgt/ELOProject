@@ -1,0 +1,309 @@
+﻿@model ELOProject.Models.Team
+@{
+    ViewData["Title"] = "Register School Info";
+}
+
+<!-- Page Header -->
+<div class="hero-section-small">
+    <h1>🏫 School Registration</h1>
+    <p>Register school and team for the English Language Relay Race</p>
+    <h1>📋 Manage Teams</h1>
+    <div class="header-actions">
+        <a asp-action="Dashboard" class="btn btn-outline-primary">← Back to Dashboard</a>
+    </div>
+</div>
+
+<!-- Registration Form -->
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card-custom">
+            <div class="form-header">
+                <h3>📋 Team Registration Info</h3>
+            </div>
+
+            <form asp-controller="RegisterSchool" asp-action="Register" method="post" class="registration-form" id="registrationForm">
+
+                <!-- School Information Section -->
+                <div class="form-section">
+                    <h4 class="section-header">
+                        <span class="section-number">1</span>
+                        School Information
+                    </h4>
+
+                    <div class="mb-4">
+                        <label asp-for="School.SchoolName" class="form-label"></label>
+                        <input asp-for="School.SchoolName" class="form-control" />
+                        <span asp-validation-for="School.SchoolName" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="School.City" class="form-label"></label>
+                            <input asp-for="School.City" class="form-control" />
+                            <span asp-validation-for="School.City" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="School.Region" class="form-label"></label>
+                            <input asp-for="School.Region" class="form-control" />
+                            <span asp-validation-for="School.Region" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="School.ContactPerson" class="form-label"></label>
+                        <input asp-for="School.ContactPerson" class="form-control" />
+                        <span asp-validation-for="School.ContactPerson" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="School.ContactEmail" class="form-label"></label>
+                            <input asp-for="School.ContactEmail" type="email" class="form-control" />
+                            <span asp-validation-for="School.ContactEmail" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="School.ContactPhone" class="form-label"></label>
+                            <input asp-for="School.ContactPhone" type="tel" class="form-control" />
+                            <span asp-validation-for="School.ContactPhone" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Information Section -->
+                <div class="form-section">
+                    <h4 class="section-header">
+                        <span class="section-number">2</span>
+                        Team Information
+                    </h4>
+
+                    <div class="mb-4">
+                        <label asp-for="TeamName" class="form-label"></label>
+                        <input asp-for="TeamName" class="form-control" placeholder="e.g., The Language Stars, Smart Queens, English Sparks" />
+                        <small class="form-text text-muted">Choose a creative and motivating team name</small>
+                        <span asp-validation-for="TeamName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Team Members Section -->
+                <div class="form-section">
+                    <h4 class="section-header">
+                        <span class="section-number">3</span>
+                        Team Members
+                    </h4>
+                    <p class="text-muted mb-4">Add students to each booth. You can add multiple students per booth (primary + backups).</p>
+
+                    <!-- Grammar Booth -->
+
+                    <div class="booth-section mb-4">
+                        <div class="booth-header booth-grammar">
+                            <h5>📝 Grammar Booth</h5>
+                            
+                        </div>
+                        <div id="grammar-students" class="students-container">
+                            @foreach (var team in Model.Students)
+                            {
+                                @if(team.BoothNumber == 1)
+                                {
+                                    <div class="student-card-dynamic">
+                                        <div class="row">
+                                            <div class="col-md-5 mb-3">
+                                                <label class="form-label">Full Name</label>
+                                                <input type="text" class="form-control" readonly value="@team.FullName" />
+                                            </div>
+                                            <div class="col-md-2 mb-3">
+                                                <label class="form-label">Age</label>
+                                                <input type="number" class="form-control" min="10" max="18" readonly value="@team.Age" />
+                                            </div>
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label">Grade</label>
+                                                <input type="text" class="form-control" readonly value="@team.Grade" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Vocabulary Booth -->
+                    <div class="booth-section mb-4">
+                        <div class="booth-header booth-vocabulary">
+                            <h5>📚 Vocabulary Booth</h5>
+                        </div>
+                        <div id="vocabulary-students" class="students-container">
+                            @foreach (var team in Model.Students)
+                            {
+                                @if (team.BoothNumber == 2)
+                                {
+                                    <div class="student-card-dynamic">
+                                        <div class="row">
+                                            <div class="col-md-5 mb-3">
+                                                <label class="form-label">Full Name</label>
+                                                <input type="text" class="form-control" readonly value="@team.FullName" />
+                                            </div>
+                                            <div class="col-md-2 mb-3">
+                                                <label class="form-label">Age</label>
+                                                <input type="number" class="form-control" min="10" max="18" readonly value="@team.Age" />
+                                            </div>
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label">Grade</label>
+                                                <input type="text" class="form-control" readonly value="@team.Grade" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Reading Booth -->
+                    <div class="booth-section mb-4">
+                        <div class="booth-header booth-reading">
+                            <h5>📖 Reading Booth</h5>
+                        </div>
+                        <div id="reading-students" class="students-container">
+                            @foreach (var team in Model.Students)
+                            {
+                                @if (team.BoothNumber == 3)
+                                {
+                                    <div class="student-card-dynamic">
+                                        <div class="row">
+                                            <div class="col-md-5 mb-3">
+                                                <label class="form-label">Full Name</label>
+                                                <input type="text" class="form-control" readonly value="@team.FullName" />
+                                            </div>
+                                            <div class="col-md-2 mb-3">
+                                                <label class="form-label">Age</label>
+                                                <input type="number" class="form-control" min="10" max="18" readonly value="@team.Age" />
+                                            </div>
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label">Grade</label>
+                                                <input type="text" class="form-control" readonly value="@team.Grade" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Speaking Booth -->
+                    <div class="booth-section mb-4">
+                        <div class="booth-header booth-speaking">
+                            <h5>🎤 Speaking Booth</h5>
+                        </div>
+                        <div id="speaking-students" class="students-container">
+                            @foreach (var team in Model.Students)
+                            {
+                                @if (team.BoothNumber == 4)
+                                {
+                                    <div class="student-card-dynamic">
+                                        <div class="row">
+                                            <div class="col-md-5 mb-3">
+                                                <label class="form-label">Full Name</label>
+                                                <input type="text" class="form-control" readonly value="@team.FullName" />
+                                            </div>
+                                            <div class="col-md-2 mb-3">
+                                                <label class="form-label">Age</label>
+                                                <input type="number" class="form-control" min="10" max="18" readonly value="@team.Age" />
+                                            </div>
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label">Grade</label>
+                                                <input type="text" class="form-control" readonly value="@team.Grade" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <form asp-action="ApproveTeam" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="teamId" value="TeamId" />
+                    <button type="submit" class="btn btn-sm btn-success" title="Approve" onclick="return confirm('Are you sure you want to approve this team?')">
+                        ✓ Approve teams
+                    </button>
+                </form>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+        .page-header h1 {
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+    .header-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .table {
+        margin: 0;
+    }
+
+        .table thead th {
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            color: #475569;
+            font-weight: 600;
+            padding: 1rem;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 0.25rem;
+    }
+
+        .btn-group .btn {
+            padding: 0.25rem 0.75rem;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h5 {
+        color: #475569;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #94a3b8;
+        margin: 0;
+    }
+
+    .badge {
+        padding: 0.5rem 1rem;
+        font-weight: 600;
+    }
+</style>

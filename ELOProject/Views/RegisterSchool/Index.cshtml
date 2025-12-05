@@ -1,0 +1,314 @@
+﻿@model ELOProject.Models.SchoolRegistrationViewModel
+@{
+    ViewData["Title"] = "Register School";
+}
+
+<!-- Page Header -->
+<div class="hero-section-small">
+    <h1>🏫 School Registration</h1>
+    <p>Register your school and team for the English Language Relay Race</p>
+</div>
+
+<!-- Registration Form -->
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card-custom">
+            <div class="form-header">
+                <h3>📋 Team Registration Form</h3>
+                <p>Please fill in all the required information. You can add multiple students per booth!</p>
+            </div>
+
+            <form asp-controller="RegisterSchool" asp-action="Register" method="post" class="registration-form" id="registrationForm">
+
+                <!-- School Information Section -->
+                <div class="form-section">
+                    <h4 class="section-header">
+                        <span class="section-number">1</span>
+                        School Information
+                    </h4>
+
+                    <div class="mb-4">
+                        <label asp-for="SchoolName" class="form-label required"></label>
+                        <input asp-for="SchoolName" class="form-control" />
+                        <span asp-validation-for="SchoolName" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="SchoolCity" class="form-label required"></label>
+                            <input asp-for="SchoolCity" class="form-control" />
+                            <span asp-validation-for="SchoolCity" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="SchoolRegion" class="form-label required"></label>
+                            <input asp-for="SchoolRegion" class="form-control" />
+                            <span asp-validation-for="SchoolRegion" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ContactPerson" class="form-label required"></label>
+                        <input asp-for="ContactPerson" class="form-control" />
+                        <span asp-validation-for="ContactPerson" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="ContactEmail" class="form-label required"></label>
+                            <input asp-for="ContactEmail" type="email" class="form-control" />
+                            <span asp-validation-for="ContactEmail" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="ContactPhone" class="form-label required"></label>
+                            <input asp-for="ContactPhone" type="tel" class="form-control" />
+                            <span asp-validation-for="ContactPhone" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Information Section -->
+                <div class="form-section">
+                    <h4 class="section-header">
+                        <span class="section-number">2</span>
+                        Team Information
+                    </h4>
+
+                    <div class="mb-4">
+                        <label asp-for="TeamName" class="form-label required"></label>
+                        <input asp-for="TeamName" class="form-control" placeholder="e.g., The Language Stars, Smart Queens, English Sparks" />
+                        <small class="form-text text-muted">Choose a creative and motivating team name</small>
+                        <span asp-validation-for="TeamName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Team Members Section -->
+                <div class="form-section">
+                    <h4 class="section-header">
+                        <span class="section-number">3</span>
+                        Team Members
+                    </h4>
+                    <p class="text-muted mb-4">Add students to each booth. You can add multiple students per booth (primary + backups).</p>
+
+                    <!-- Grammar Booth -->
+                    <div class="booth-section mb-4">
+                        <div class="booth-header booth-grammar">
+                            <h5>📝 Grammar Booth</h5>
+                            <button type="button" class="btn-add-student" onclick="addStudent(1, 'Grammar')">
+                                + Add Student
+                            </button>
+                        </div>
+                        <div id="grammar-students" class="students-container">
+                            <!-- Students will be added here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Vocabulary Booth -->
+                    <div class="booth-section mb-4">
+                        <div class="booth-header booth-vocabulary">
+                            <h5>📚 Vocabulary Booth</h5>
+                            <button type="button" class="btn-add-student" onclick="addStudent(2, 'Vocabulary')">
+                                + Add Student
+                            </button>
+                        </div>
+                        <div id="vocabulary-students" class="students-container">
+                            <!-- Students will be added here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Reading Booth -->
+                    <div class="booth-section mb-4">
+                        <div class="booth-header booth-reading">
+                            <h5>📖 Reading Booth</h5>
+                            <button type="button" class="btn-add-student" onclick="addStudent(3, 'Reading')">
+                                + Add Student
+                            </button>
+                        </div>
+                        <div id="reading-students" class="students-container">
+                            <!-- Students will be added here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Speaking Booth -->
+                    <div class="booth-section mb-4">
+                        <div class="booth-header booth-speaking">
+                            <h5>🎤 Speaking Booth</h5>
+                            <button type="button" class="btn-add-student" onclick="addStudent(4, 'Speaking')">
+                                + Add Student
+                            </button>
+                        </div>
+                        <div id="speaking-students" class="students-container">
+                            <!-- Students will be added here dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="form-section">
+                    <div class="form-check mb-4">
+                        <input asp-for="AgreeTerms" class="form-check-input" type="checkbox" />
+                        <label asp-for="AgreeTerms" class="form-check-label"></label>
+                        <span asp-validation-for="AgreeTerms" class="text-danger d-block"></span>
+                    </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">
+                        <span>✓</span> Register Team
+                    </button>
+                    <a asp-controller="Home" asp-action="Index" class="btn-cancel">Cancel</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Info Box -->
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-10">
+        <div class="info-box-registration">
+            <h5>📌 Important Information</h5>
+            <ul>
+                <li>You must have at least one student in each booth (Grammar, Vocabulary, Reading, Speaking)</li>
+                <li>You can add multiple students per booth as backups or alternates</li>
+                <li>Mark one student as "Primary" for each booth - this is the main participant</li>
+                <li>All students must be from the same school</li>
+                <li>Team names should be appropriate and school-friendly</li>
+                <li>Registration is subject to approval by the organizing committee</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let studentCounters = {1: 0, 2: 0, 3: 0, 4: 0};
+        const boothNames = {1: 'grammar', 2: 'vocabulary', 3: 'reading', 4: 'speaking'};
+        const boothSkills = {1: 'Grammar', 2: 'Vocabulary', 3: 'Reading', 4: 'Speaking'};
+
+        // Add initial students on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            addStudent(1, 'Grammar');
+            addStudent(2, 'Vocabulary');
+            addStudent(3, 'Reading');
+            addStudent(4, 'Speaking');
+        });
+
+        function addStudent(boothNumber, boothSkill) {
+            const index = studentCounters[boothNumber];
+            const containerId = boothNames[boothNumber] + '-students';
+            const container = document.getElementById(containerId);
+
+            const isPrimary = index === 0;
+            const roleLabel = isPrimary ? 'Primary Student' : `Backup Student ${index}`;
+
+            const studentHtml = `
+                <div class="student-card-dynamic" id="student-${boothNumber}-${index}">
+                    <div class="student-card-header">
+                        <span class="role-label">${roleLabel}</span>
+                        ${index > 0 ? `<button type="button" class="btn-remove-student" onclick="removeStudent(${boothNumber}, ${index})">✕ Remove</button>` : ''}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-5 mb-3">
+                            <label class="form-label required">Full Name</label>
+                            <input type="text" name="Students[${getGlobalIndex(boothNumber, index)}].FullName" class="form-control" required />
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label required">Age</label>
+                            <input type="number" name="Students[${getGlobalIndex(boothNumber, index)}].Age" class="form-control" min="10" max="18" required />
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label required">Grade</label>
+                            <input type="text" name="Students[${getGlobalIndex(boothNumber, index)}].Grade" class="form-control" required />
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Primary</label>
+                            <div class="form-check mt-2">
+                                <input type="checkbox" name="Students[${getGlobalIndex(boothNumber, index)}].IsPrimary"
+                                       class="form-check-input primary-checkbox"
+                                       data-booth="${boothNumber}"
+                                       ${isPrimary ? 'checked' : ''}
+                                       onchange="handlePrimaryChange(this, ${boothNumber})" />
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="Students[${getGlobalIndex(boothNumber, index)}].BoothNumber" value="${boothNumber}" />
+                    <input type="hidden" name="Students[${getGlobalIndex(boothNumber, index)}].AssignedSkill" value="${boothSkill}" />
+                </div>
+            `;
+
+            container.insertAdjacentHTML('beforeend', studentHtml);
+            studentCounters[boothNumber]++;
+        }
+
+        function getGlobalIndex(boothNumber, localIndex) {
+            let globalIndex = 0;
+            for (let b = 1; b < boothNumber; b++) {
+                globalIndex += studentCounters[b];
+            }
+            return globalIndex + localIndex;
+        }
+
+        function removeStudent(boothNumber, index) {
+            const studentDiv = document.getElementById(`student-${boothNumber}-${index}`);
+            if (studentDiv) {
+                studentDiv.remove();
+                // Reindex remaining students
+                reindexStudents();
+            }
+        }
+
+        function handlePrimaryChange(checkbox, boothNumber) {
+            if (checkbox.checked) {
+                // Uncheck all other primary checkboxes in the same booth
+                const allCheckboxes = document.querySelectorAll(`.primary-checkbox[data-booth="${boothNumber}"]`);
+                allCheckboxes.forEach(cb => {
+                    if (cb !== checkbox) {
+                        cb.checked = false;
+                    }
+                });
+            }
+        }
+
+        function reindexStudents() {
+            let globalIndex = 0;
+            for (let booth = 1; booth <= 4; booth++) {
+                const containerId = boothNames[booth] + '-students';
+                const container = document.getElementById(containerId);
+                const students = container.querySelectorAll('.student-card-dynamic');
+
+                students.forEach((student, localIndex) => {
+                    // Update all input names with new indices
+                    const inputs = student.querySelectorAll('input, select');
+                    inputs.forEach(input => {
+                        const name = input.getAttribute('name');
+                        if (name && name.startsWith('Students[')) {
+                            const newName = name.replace(/Students\[\d+\]/, `Students[${globalIndex}]`);
+                            input.setAttribute('name', newName);
+                        }
+                    });
+                    globalIndex++;
+                });
+            }
+        }
+
+        // Form validation before submit
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            let hasStudentsInAllBooths = true;
+            for (let booth = 1; booth <= 4; booth++) {
+                const containerId = boothNames[booth] + '-students';
+                const container = document.getElementById(containerId);
+                const students = container.querySelectorAll('.student-card-dynamic');
+
+                if (students.length === 0) {
+                    hasStudentsInAllBooths = false;
+                    alert(`Please add at least one student to the ${boothSkills[booth]} booth.`);
+                    e.preventDefault();
+                    return;
+                }
+            }
+        });
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+}
